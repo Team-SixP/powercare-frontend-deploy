@@ -1,0 +1,40 @@
+
+.scan-screen {
+  min-height: 100vh;
+  padding: 30px 18px;
+  background: #fffdf5;
+  font-family: Arial, sans-serif;
+}
+
+.scan-container {
+  max-width: 430px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.scan-container h1 {
+  font-size: 25px;
+  color: #172b4d;
+  margin: 25px 0 12px;
+}
+
+.scan-container p {
+  color: #697586;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+#qr-reader {
+  width: 100%;
+  margin: 0 auto 25px;
+}
+
+.scan-container button {
+  padding: 13px 25px;
+  background: #1558e8;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}

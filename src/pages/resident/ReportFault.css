@@ -1,0 +1,88 @@
+
+.report-page {
+  min-height: 100vh;
+  background: #fffdf5;
+  padding: 25px 18px;
+  font-family: Arial, sans-serif;
+}
+
+.report-container {
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: #172b4d;
+  font-size: 15px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.report-container h1 {
+  font-size: 25px;
+  color: #172b4d;
+  margin: 0 0 8px;
+}
+
+.report-container > p {
+  color: #697586;
+  font-size: 14px;
+  margin-bottom: 25px;
+  line-height: 1.5;
+}
+
+.report-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.report-container label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #172b4d;
+  margin-top: 8px;
+}
+
+.report-container select,
+.report-container textarea,
+.report-container input[type="file"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dedede;
+  border-radius: 9px;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #172b4d;
+}
+
+.report-container textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.report-container select:focus,
+.report-container textarea:focus {
+  outline: none;
+  border-color: #1558e8;
+}
+
+.submit-report {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  background: #f4b400;
+  color: #172b4d;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-report:hover {
+  background: #e5a900;
+}
