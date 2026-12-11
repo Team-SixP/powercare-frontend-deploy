@@ -86,3 +86,27 @@
 .submit-report:hover {
   background: #e5a900;
 }
+.facility-details {
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-left: 4px solid #1553a5;
+  border-radius: 9px;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+.facility-details h3 {
+  color: #172b4d;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.facility-details p {
+  color: #697586;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.facility-details strong {
+  color: #172b4d;
+}

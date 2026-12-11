@@ -1,10 +1,39 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import './ReportFault.css';
 
 function ReportFault() {
   const { qrToken } = useParams();
+  const [facility, setFacility] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    const fetchFacility = async () => {
+      try {
+        const response = await fetch(
+          `https://powercare-api.onrender.com/api/v1/public/qr/${qrToken}`
+       );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result?.error?.message || 'Unable to identify this location.'
+        );
+      }
+
+      setFacility(result.data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchFacility();
+}, [qrToken]);
   console.log('QR Token:', qrToken);
   const navigate = useNavigate();
 
@@ -56,6 +85,21 @@ function ReportFault() {
         <h1>Report a fault</h1>
 
         <p>Tell us about the electrical problem you're experiencing.</p>
+
+        {loading && <p>Loading facility details...</p>}
+
+        {error && <p className="error-message">{error}</p>}
+
+        {facility && (
+          <div className="facility-details">
+            <h3>Reporting location</h3>
+            <p><strong>Estate:</strong> {facility.estateName}</p>
+            <p><strong>Building:</strong> {facility.buildingName}</p>
+            {facility.kind === 'UNIT' && facility.unitLabel && (
+            <p><strong>Flat:</strong> {facility.unitLabel}</p>
+            )}
+           </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           <label htmlFor="category">Select fault category</label>
