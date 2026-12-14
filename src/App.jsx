@@ -11,6 +11,14 @@ import TrackReport from './pages/resident/TrackReport';
 import ManagerDashboard from './pages/manager/ManagerDashboard';
 import Incidents from './pages/manager/Incidents';
 import IncidentDetails from './pages/manager/IncidentDetails';
+import Reports from './pages/manager/Reports';
+import ReportDetails from './pages/manager/ReportDetails';
+import Alerts from './pages/manager/Alerts';
+import QRCodes from './pages/manager/QRCodes';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import StaffAccounts from './pages/admin/StaffAccounts';
+import AddStaff from './pages/admin/AddStaff';
+import EstateStaff from './pages/admin/EstateStaff';
 import TechnicianJobs from './pages/technician/TechnicianJobs';
 import TechnicianDashboard from './pages/technician/TechnicianDashboard';
 import TechnicianJobDetails from './pages/technician/TechnicianJobDetails';
@@ -51,14 +59,18 @@ function App() {
       />
 
       {/* Staff dashboards */}
-      <Route
-        path="/admin"
-        element={<PagePlaceholder title="Admin Dashboard" />}
-      />
+      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      <Route path="/admin/staff" element={<StaffAccounts />} />
+      <Route path="/admin/staff/new" element={<AddStaff />} />
+      <Route path="/admin/estates/:estateId" element={<EstateStaff />} />
 
       <Route path="/manager/dashboard" element={<ManagerDashboard />} />
       <Route path="/manager/incidents" element={<Incidents />} />
       <Route path="/manager/incidents/:incidentId" element={<IncidentDetails />} />
+      <Route path="/manager/reports" element={<Reports />} />
+      <Route path="/manager/reports/:reportId" element={<ReportDetails />} />
+      <Route path="/manager/alerts" element={<Alerts />} />
+      <Route path="/manager/qr-codes" element={<QRCodes />} />
 
       <Route path="/technician/dashboard" element={<TechnicianDashboard />} />
       <Route path="/technician/jobs" element={<TechnicianJobs />} />

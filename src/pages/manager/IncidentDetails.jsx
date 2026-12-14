@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowRight,
@@ -13,13 +13,13 @@ import {
   Clock,
   CheckCircle2,
 } from 'lucide-react';
+import { authFetch } from '../../authFetch';
+import { showLabel } from '../../labels';
 import './IncidentDetails.css';
 
-const API = 'https://powercare-api.onrender.com/api/v1';
-
 function IncidentDetails() {
+  const navigate = useNavigate();
   const { incidentId } = useParams();
-  const token = localStorage.getItem('powercareToken');
 
   const [incident, setIncident] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -35,6 +35,14 @@ function IncidentDetails() {
   const [assignmentMessage, setAssignmentMessage] = useState('');
   const [assignmentError, setAssignmentError] = useState('');
 
+  const [sendBackReason, setSendBackReason] = useState('');
+  const [reviewing, setReviewing] = useState(false);
+
+  const [severity, setSeverity] = useState('');
+  const [savingSeverity, setSavingSeverity] = useState(false);
+  const [severityMessage, setSeverityMessage] = useState('');
+  const [severityError, setSeverityError] = useState('');
+
   const activeAssignment = incident?.assignments?.find(
     (assignment) => assignment.isActive
   );
@@ -46,14 +54,7 @@ function IncidentDetails() {
         setLoading(true);
         setError('');
 
-        const response = await fetch(
-          `${API}/incidents/${incidentId}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await authFetch(`/incidents/${incidentId}`);
 
         const result = await response.json();
 
@@ -66,6 +67,7 @@ function IncidentDetails() {
         }
 
         setIncident(result.data);
+        setSeverity(result.data.severity || '');
       } catch (err) {
         setError(err.message);
       } finally {
@@ -74,7 +76,7 @@ function IncidentDetails() {
     };
 
     fetchIncident();
-  }, [incidentId, token]);
+  }, [incidentId]);
 
   // Fetch available technicians
   useEffect(() => {
@@ -85,13 +87,8 @@ function IncidentDetails() {
         setLoadingTechnicians(true);
         setTechnicianError('');
 
-        const response = await fetch(
-          `${API}/estates/${incident.estateId}/technicians`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
+        const response = await authFetch(
+          `/estates/${incident.estateId}/technicians`
         );
 
         const result = await response.json();
@@ -113,7 +110,7 @@ function IncidentDetails() {
     };
 
     fetchTechnicians();
-  }, [incident?.estateId, token]);
+  }, [incident?.estateId]);
 
   // Assign technician to incident
   const handleAssignTechnician = async (e) => {
@@ -136,12 +133,8 @@ function IncidentDetails() {
       setAssignmentError('');
       setAssignmentMessage('');
 
-      const response = await fetch(`${API}/assignments`, {
+      const response = await authFetch('/assignments', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
         body: JSON.stringify({
           incidentId: incident.id,
           technicianId: selectedTechnician,
@@ -183,13 +176,8 @@ function IncidentDetails() {
 
       // Refresh technician open-job counts
       try {
-        const techniciansResponse = await fetch(
-          `${API}/estates/${incident.estateId}/technicians`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
+        const techniciansResponse = await authFetch(
+          `/estates/${incident.estateId}/technicians`
         );
 
         const techniciansResult = await techniciansResponse.json();
@@ -204,6 +192,96 @@ function IncidentDetails() {
       setAssignmentError(err.message);
     } finally {
       setAssigning(false);
+    }
+  };
+
+  // The manager decides the severity of the incident
+  const handleSeverity = async (e) => {
+    e.preventDefault();
+
+    try {
+      setSavingSeverity(true);
+      setSeverityError('');
+      setSeverityMessage('');
+
+      const response = await authFetch(`/incidents/${incidentId}/severity`, {
+        method: 'PATCH',
+        body: JSON.stringify({ severity }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error?.message || 'Failed to confirm severity.'
+        );
+      }
+
+      setIncident((previous) => ({ ...previous, severity }));
+      setSeverityMessage('Severity confirmed.');
+    } catch (err) {
+      setSeverityError(err.message);
+    } finally {
+      setSavingSeverity(false);
+    }
+  };
+
+  // Confirm the fix, or send the job back to the technician
+  const handleReview = async (action) => {
+    if (action === 'send-back' && sendBackReason.trim().length < 5) {
+      setAssignmentError('Please write a reason of at least 5 characters.');
+      return;
+    }
+
+    try {
+      setReviewing(true);
+      setAssignmentError('');
+      setAssignmentMessage('');
+
+      const response = await authFetch(
+        `/assignments/${activeAssignment.id}/${action}`,
+        {
+          method: 'POST',
+          ...(action === 'send-back'
+            ? { body: JSON.stringify({ reason: sendBackReason.trim() }) }
+            : {}),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error?.message || 'Failed to update this job.'
+        );
+      }
+
+      setAssignmentMessage(
+        action === 'confirm'
+          ? 'Fix confirmed. This incident is now resolved.'
+          : 'Job sent back to the technician.'
+      );
+      setSendBackReason('');
+
+      setIncident((previous) => ({
+        ...previous,
+        status: result.data.target.status,
+        assignments: previous.assignments.map((assignment) =>
+          assignment.id === result.data.id ? result.data : assignment
+        ),
+      }));
+
+      // Reload to get the new status history
+      const incidentResponse = await authFetch(`/incidents/${incidentId}`);
+
+      if (incidentResponse.ok) {
+        const incidentResult = await incidentResponse.json();
+        setIncident(incidentResult.data);
+      }
+    } catch (err) {
+      setAssignmentError(err.message);
+    } finally {
+      setReviewing(false);
     }
   };
 
@@ -234,6 +312,14 @@ function IncidentDetails() {
   return (
     <div className="incident-details-page">
 
+      <button
+        type="button"
+        className="back-button"
+        onClick={() => navigate(-1)}
+      >
+        ← Back
+      </button>
+
       {/* Page heading */}
       <div className="incident-page-header">
         <div>
@@ -249,7 +335,7 @@ function IncidentDetails() {
         </div>
 
         <span className={`incident-status status-${incident.status?.toLowerCase()}`}>
-          {incident.status?.replaceAll('_', ' ')}
+          {showLabel(incident.status)}
         </span>
       </div>
 
@@ -267,7 +353,7 @@ function IncidentDetails() {
       )}
 
       {/* Incident overview */}
-      <section className="incident-section">
+      <section className="incident-section full-width">
         <div className="section-heading">
           <ClipboardList size={20} />
           <h2>Incident Overview</h2>
@@ -276,17 +362,17 @@ function IncidentDetails() {
         <div className="incident-overview-grid">
           <div className="overview-item">
             <span>Status</span>
-            <strong>{incident.status}</strong>
+            <strong>{showLabel(incident.status)}</strong>
           </div>
 
           <div className="overview-item">
             <span>Incident Type</span>
-            <strong>{incident.type}</strong>
+            <strong>{showLabel(incident.type)}</strong>
           </div>
 
           <div className="overview-item">
             <span>Severity</span>
-            <strong>{incident.severity || 'Not classified'}</strong>
+            <strong>{showLabel(incident.severity) || 'Not classified'}</strong>
           </div>
 
           <div className="overview-item">
@@ -300,6 +386,54 @@ function IncidentDetails() {
           </div>
         </div>
       </section>
+
+      {/* Severity */}
+      {incident.status !== 'RESOLVED' && (
+        <section className="incident-section full-width">
+          <div className="section-heading">
+            <AlertTriangle size={20} />
+            <h2>Severity</h2>
+          </div>
+
+          {severityMessage && (
+            <div className="assignment-success">
+              <CheckCircle2 size={19} />
+              {severityMessage}
+            </div>
+          )}
+
+          {severityError && (
+            <div className="assignment-error">{severityError}</div>
+          )}
+
+          <form className="assignment-form" onSubmit={handleSeverity}>
+            <div className="form-field">
+              <label htmlFor="severity">Your decision</label>
+
+              <select
+                id="severity"
+                value={severity}
+                onChange={(e) => setSeverity(e.target.value)}
+                required
+              >
+                <option value="">Choose severity</option>
+                <option value="LOW">Low</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HIGH">High</option>
+                <option value="CRITICAL">Critical</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              className="assign-button"
+              disabled={savingSeverity}
+            >
+              {savingSeverity ? 'Saving...' : 'Confirm Severity'}
+            </button>
+          </form>
+        </section>
+      )}
 
       {/* Affected buildings */}
       <section className="incident-section">
@@ -346,7 +480,7 @@ function IncidentDetails() {
       </section>
 
       {/* Linked reports */}
-      <section className="incident-section">
+      <section className="incident-section full-width">
         <div className="section-heading">
           <ClipboardList size={20} />
           <h2>Linked Reports</h2>
@@ -359,12 +493,12 @@ function IncidentDetails() {
                 <div className="report-card-header">
                   <h3>{report.reference}</h3>
                   <span className="small-status">
-                    {report.status}
+                    {showLabel(report.status)}
                   </span>
                 </div>
 
                 <p>
-                  <strong>Category:</strong> {report.category}
+                  <strong>Category:</strong> {showLabel(report.category)}
                 </p>
 
                 <p>
@@ -429,7 +563,7 @@ function IncidentDetails() {
             <div className="assignment-info">
               <p>
                 <strong>Assignment State:</strong>{' '}
-                {activeAssignment.state}
+                {showLabel(activeAssignment.state)}
               </p>
 
               <p>
@@ -449,10 +583,51 @@ function IncidentDetails() {
               </p>
             </div>
 
-            <p className="assignment-notice">
-              This incident already has an active assignment.
-              A new assignment cannot be created here.
-            </p>
+            {activeAssignment.state === 'AWAITING_CONFIRMATION' ? (
+              <div className="review-job">
+                <p>
+                  <strong>Work done:</strong> {activeAssignment.workDone}
+                </p>
+
+                <button
+                  type="button"
+                  className="assign-button"
+                  onClick={() => handleReview('confirm')}
+                  disabled={reviewing}
+                >
+                  <CheckCircle2 size={18} />
+                  Confirm Fix
+                </button>
+
+                <div className="form-field">
+                  <label htmlFor="sendBackReason">
+                    Not fixed? Tell the technician why
+                  </label>
+
+                  <textarea
+                    id="sendBackReason"
+                    value={sendBackReason}
+                    onChange={(e) => setSendBackReason(e.target.value)}
+                    placeholder="e.g. Flat 4B still has no power"
+                    rows="3"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className="send-back-button"
+                  onClick={() => handleReview('send-back')}
+                  disabled={reviewing}
+                >
+                  Send Back
+                </button>
+              </div>
+            ) : (
+              <p className="assignment-notice">
+                This incident already has an active assignment.
+                A new assignment cannot be created here.
+              </p>
+            )}
           </div>
         ) : (
           <>
@@ -542,7 +717,7 @@ function IncidentDetails() {
                   </h3>
 
                   <span className="small-status">
-                    {assignment.state}
+                    {showLabel(assignment.state)}
                   </span>
                 </div>
 
@@ -578,7 +753,7 @@ function IncidentDetails() {
       </section>
 
       {/* Status history */}
-      <section className="incident-section">
+      <section className="incident-section full-width">
         <div className="section-heading">
           <Clock size={20} />
           <h2>Status History</h2>
@@ -594,9 +769,9 @@ function IncidentDetails() {
 
                 <div>
                   <strong>
-                    {history.fromStatus || 'New'}
+                    {showLabel(history.fromStatus) || 'New'}
                     <ArrowRight size={14} />
-                    {history.toStatus}
+                    {showLabel(history.toStatus)}
                   </strong>
 
                   <p>

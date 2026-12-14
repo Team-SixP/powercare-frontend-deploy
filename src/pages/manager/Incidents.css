@@ -2,18 +2,18 @@
 .incidents-page {
   min-height: 100vh;
   padding: 25px 20px;
-  background: #f5f7fb;
+  background: #e7e0ca;
   font-family: Arial, sans-serif;
 }
 
 .incidents-page h1 {
-  color: #172b4d;
+  color: #000000;
   font-size: 25px;
   margin-bottom: 8px;
 }
 
 .incidents-page > p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
   margin-bottom: 22px;
 }
@@ -27,30 +27,47 @@
 .incident-card {
   background: #fff;
   padding: 18px;
-  border: 1px solid #e5eaf2;
+  border: 1px solid #dfdfdf;
   border-radius: 10px;
 }
 
 .incident-card h2 {
-  color: #172b4d;
+  color: #000000;
   font-size: 17px;
   margin-bottom: 14px;
 }
 
 .incident-card p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
   margin-bottom: 9px;
   line-height: 1.5;
 }
 
 .incident-card strong {
-  color: #172b4d;
+  color: #000000;
+}
+
+.view-incident-button {
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  background: #ffa500;
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-incident-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .danger-alert {
   background: #fff0f0;
-  color: #c62828 !important;
+  color: #d30e0e !important;
   padding: 10px;
   border-radius: 7px;
   font-weight: 700;
@@ -64,5 +81,20 @@
 
   .incidents-list {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Laptop and big screens */
+@media (min-width: 900px) {
+  .incidents-page {
+    padding: 40px max(40px, calc((100% - 1200px) / 2));
+  }
+
+  .incidents-page h1 {
+    font-size: 30px;
+  }
+
+  .incidents-list {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

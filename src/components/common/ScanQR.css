@@ -2,7 +2,7 @@
 .scan-screen {
   min-height: 100vh;
   padding: 30px 18px;
-  background: #fffdf5;
+  background: #e7e0ca;
   font-family: Arial, sans-serif;
 }
 
@@ -14,12 +14,12 @@
 
 .scan-container h1 {
   font-size: 25px;
-  color: #172b4d;
+  color: #000000;
   margin: 25px 0 12px;
 }
 
 .scan-container p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
   line-height: 1.6;
   margin-bottom: 25px;
@@ -32,7 +32,7 @@
 
 .scan-container button {
   padding: 13px 25px;
-  background: #1558e8;
+  background: #ffa500;
   color: white;
   border: none;
   border-radius: 8px;

@@ -3,7 +3,7 @@
   max-width: 1150px;
   margin: 0 auto;
   padding: 32px 24px 60px;
-  color: #1f2937;
+  color: #000000;
 }
 
 /* Loading and error */
@@ -13,7 +13,7 @@
   max-width: 1150px;
   margin: 40px auto;
   padding: 20px;
-  color: #475569;
+  color: #555555;
 }
 
 /* Page heading */
@@ -28,8 +28,8 @@
 
 .incident-reference {
   display: inline-block;
-  color: #0f766e;
-  background: #ccfbf1;
+  color: #000000;
+  background: #ffeac4;
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 13px;
@@ -40,11 +40,11 @@
 .incident-page-header h1 {
   font-size: 27px;
   margin: 0 0 8px;
-  color: #172554;
+  color: #000000;
 }
 
 .incident-subtitle {
-  color: #64748b;
+  color: #555555;
   font-size: 14px;
   margin: 0;
 }
@@ -55,23 +55,23 @@
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #c0e5fe;
+  color: #000000;
 }
 
 .status-assigned {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .status-reported {
-  background: #fef3c7;
-  color: #92400e;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .status-in_progress {
-  background: #ede9fe;
-  color: #6d28d9;
+  background: #c0e5fe;
+  color: #000000;
 }
 
 .status-resolved,
@@ -90,7 +90,7 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   border-radius: 10px;
-  color: #b91c1c;
+  color: #d30e0e;
   margin-bottom: 22px;
 }
 
@@ -103,7 +103,7 @@
 
 .incident-section {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #dfdfdf;
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 22px;
@@ -115,13 +115,13 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 20px;
-  color: #0f766e;
+  color: #000000;
 }
 
 .section-heading h2 {
   font-size: 18px;
   margin: 0;
-  color: #172554;
+  color: #000000;
 }
 
 /* Overview */
@@ -136,20 +136,20 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf8f2;
+  border: 1px solid #dfdfdf;
   padding: 16px;
   border-radius: 9px;
 }
 
 .overview-item span {
   font-size: 13px;
-  color: #64748b;
+  color: #555555;
 }
 
 .overview-item strong {
   font-size: 15px;
-  color: #1e293b;
+  color: #000000;
   overflow-wrap: anywhere;
 }
 
@@ -162,8 +162,8 @@
 }
 
 .incident-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #faf8f2;
+  border: 1px solid #dfdfdf;
   border-radius: 9px;
   padding: 16px;
   margin-bottom: 12px;
@@ -174,11 +174,11 @@
   align-items: center;
   gap: 10px;
   margin: 0;
-  color: #334155;
+  color: #555555;
 }
 
 .empty-message {
-  color: #64748b;
+  color: #555555;
   font-size: 14px;
 }
 
@@ -205,13 +205,13 @@
 
 .report-card-header h3 {
   font-size: 15px;
-  color: #0f766e;
+  color: #000000;
   margin: 0;
 }
 
 .small-status {
-  background: #e0f2fe;
-  color: #0369a1;
+  background: #c0e5fe;
+  color: #000000;
   border-radius: 20px;
   padding: 5px 9px;
   font-size: 11px;
@@ -221,7 +221,7 @@
 .incident-item p {
   font-size: 14px;
   line-height: 1.6;
-  color: #475569;
+  color: #555555;
   margin: 7px 0;
   overflow-wrap: anywhere;
 }
@@ -247,7 +247,7 @@
 
 .assignment-error {
   background: #fee2e2;
-  color: #b91c1c;
+  color: #d30e0e;
   border: 1px solid #fecaca;
 }
 
@@ -269,17 +269,17 @@
 .form-field label {
   font-size: 14px;
   font-weight: 600;
-  color: #334155;
+  color: #555555;
 }
 
 .form-field select,
 .form-field textarea {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #dfdfdf;
   border-radius: 8px;
   background: #ffffff;
-  color: #1e293b;
+  color: #000000;
   font-size: 14px;
   font-family: inherit;
   outline: none;
@@ -288,8 +288,8 @@
 
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: #0f766e;
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  border-color: #ffa500;
+  box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.25);
 }
 
 .form-field textarea {
@@ -306,8 +306,8 @@
   padding: 12px 22px;
   border: none;
   border-radius: 8px;
-  background: #0f766e;
-  color: #ffffff;
+  background: #ffa500;
+  color: #000000;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -315,7 +315,7 @@
 }
 
 .assign-button:hover {
-  background: #115e59;
+  background: #e69500;
 }
 
 .assign-button:disabled {
@@ -326,8 +326,8 @@
 /* Current assignment */
 
 .current-assignment {
-  background: #f0fdfa;
-  border: 1px solid #99f6e4;
+  background: #faf8f2;
+  border: 1px solid #ffeac4;
   border-radius: 10px;
   padding: 20px;
 }
@@ -336,7 +336,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #0f766e;
+  color: #000000;
   margin-bottom: 20px;
 }
 
@@ -358,8 +358,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #ffeac4;
+  color: #000000;
   border-radius: 50%;
 }
 
@@ -370,22 +370,22 @@
 }
 
 .technician-profile strong {
-  color: #134e4a;
+  color: #000000;
   font-size: 16px;
 }
 
 .technician-profile span {
   font-size: 13px;
-  color: #64748b;
+  color: #555555;
 }
 
 .assignment-info {
-  border-top: 1px solid #ccfbf1;
+  border-top: 1px solid #ffeac4;
   padding-top: 12px;
 }
 
 .assignment-info p {
-  color: #334155;
+  color: #555555;
   font-size: 14px;
   line-height: 1.6;
   margin: 9px 0;
@@ -393,16 +393,61 @@
 }
 
 .assignment-notice {
-  color: #0f766e;
+  color: #000000;
   font-size: 13px;
   margin: 15px 0 0;
   line-height: 1.5;
 }
 
+/* Report photo */
+
+.report-photo {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 9px;
+  margin-top: 15px;
+}
+
+/* Review finished job */
+
+.review-job {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-top: 1px solid #ffeac4;
+  margin-top: 15px;
+  padding-top: 15px;
+}
+
+.review-job p {
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.send-back-button {
+  width: fit-content;
+  padding: 12px 22px;
+  border: 1px solid #d30e0e;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #d30e0e;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.send-back-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 /* Assignment history */
 
 .assignment-history-card {
-  border-left: 4px solid #0f766e;
+  border-left: 4px solid #ffa500;
 }
 
 /* Status history */
@@ -427,20 +472,20 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #ccfbf1;
-  color: #0f766e;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .status-history-item strong {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #1e293b;
+  color: #000000;
   font-size: 14px;
 }
 
 .status-history-item p {
-  color: #64748b;
+  color: #555555;
   font-size: 13px;
   margin: 7px 0;
   line-height: 1.5;
@@ -448,7 +493,7 @@
 
 .status-history-item span {
   font-size: 12px;
-  color: #94a3b8;
+  color: #555555;
 }
 
 /* Responsive design */
@@ -494,5 +539,35 @@
 
   .assign-button {
     width: 100%;
+  }
+}
+
+/* Laptop and big screens */
+@media (min-width: 900px) {
+  .incident-details-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+    max-width: 1248px;
+  }
+
+  .incident-details-page > * {
+    grid-column: 1 / -1;
+  }
+
+  .incident-details-page > .back-button {
+    justify-self: start;
+  }
+
+  .incident-details-page > .incident-section {
+    grid-column: auto;
+  }
+
+  .incident-details-page > .incident-section.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .full-width .incident-overview-grid {
+    grid-template-columns: repeat(5, 1fr);
   }
 }

@@ -10,14 +10,14 @@ import {
   RefreshCw,
   AlertCircle,
 } from 'lucide-react';
+import { authFetch, logout } from '../../authFetch';
 import './TechnicianDashboard.css';
-
-const API = 'https://powercare-api.onrender.com/api/v1';
 
 function TechnicianDashboard() {
   const navigate = useNavigate();
 
   const [jobs, setJobs] = useState([]);
+  const [completedJobs, setCompletedJobs] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -29,18 +29,12 @@ function TechnicianDashboard() {
       const token = localStorage.getItem('powercareToken');
 
       if (!token) {
-        navigate('/login?role=technician');
+        navigate('/login');
         return;
       }
 
-      const response = await fetch(
-        `${API}/assignments/mine?page=1&pageSize=100`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/json',
-          },
-        }
+      const response = await authFetch(
+        '/assignments/mine?page=1&pageSize=100'
       );
 
       const result = await response.json();
@@ -52,6 +46,20 @@ function TechnicianDashboard() {
       }
 
       setJobs(result.data || []);
+
+      // Confirmed jobs are not in the list above
+      const confirmedResponse = await authFetch(
+        '/assignments/mine?state=CONFIRMED&page=1&pageSize=1'
+      );
+      const confirmedResult = await confirmedResponse.json();
+
+      if (!confirmedResponse.ok) {
+        throw new Error(
+          confirmedResult.error?.message || 'Unable to load confirmed jobs.'
+        );
+      }
+
+      setCompletedJobs(confirmedResult.meta.total);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -75,9 +83,10 @@ function TechnicianDashboard() {
     (job) => job.state === 'AWAITING_CONFIRMATION'
   ).length;
 
-  const completedJobs = jobs.filter(
-    (job) => job.state === 'CONFIRMED'
-  ).length;
+  const handleLogout = async () => {
+    await logout();
+    navigate('/home');
+  };
 
   const stats = [
     {
@@ -126,6 +135,13 @@ function TechnicianDashboard() {
         >
           <RefreshCw size={17} />
           Refresh
+        </button>
+
+        <button
+          className="technician-dashboard-refresh"
+          onClick={handleLogout}
+        >
+          Logout
         </button>
       </div>
 

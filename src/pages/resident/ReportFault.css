@@ -1,7 +1,7 @@
 
 .report-page {
   min-height: 100vh;
-  background: #fffdf5;
+  background: #e7e0ca;
   padding: 25px 18px;
   font-family: Arial, sans-serif;
 }
@@ -14,7 +14,7 @@
 .back-button {
   background: none;
   border: none;
-  color: #172b4d;
+  color: #000000;
   font-size: 15px;
   cursor: pointer;
   margin-bottom: 20px;
@@ -22,12 +22,12 @@
 
 .report-container h1 {
   font-size: 25px;
-  color: #172b4d;
+  color: #000000;
   margin: 0 0 8px;
 }
 
 .report-container > p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
   margin-bottom: 25px;
   line-height: 1.5;
@@ -42,7 +42,7 @@
 .report-container label {
   font-size: 14px;
   font-weight: 600;
-  color: #172b4d;
+  color: #000000;
   margin-top: 8px;
 }
 
@@ -51,12 +51,12 @@
 .report-container input[type="file"] {
   width: 100%;
   padding: 13px;
-  border: 1px solid #dedede;
+  border: 1px solid #dfdfdf;
   border-radius: 9px;
   background: #ffffff;
   font-family: Arial, sans-serif;
   font-size: 14px;
-  color: #172b4d;
+  color: #000000;
 }
 
 .report-container textarea {
@@ -67,15 +67,15 @@
 .report-container select:focus,
 .report-container textarea:focus {
   outline: none;
-  border-color: #1558e8;
+  border-color: #ffa500;
 }
 
 .submit-report {
   width: 100%;
   padding: 15px;
   margin-top: 15px;
-  background: #f4b400;
-  color: #172b4d;
+  background: #ffa500;
+  color: #000000;
   border: none;
   border-radius: 9px;
   font-size: 15px;
@@ -84,35 +84,35 @@
 }
 
 .submit-report:hover {
-  background: #e5a900;
+  background: #e69500;
 }
 .facility-details {
   background: #ffffff;
-  border: 1px solid #e5eaf2;
-  border-left: 4px solid #1553a5;
+  border: 1px solid #dfdfdf;
+  border-left: 4px solid #ffa500;
   border-radius: 9px;
   padding: 16px;
   margin-bottom: 22px;
 }
 
 .facility-details h3 {
-  color: #172b4d;
+  color: #000000;
   font-size: 16px;
   margin-bottom: 12px;
 }
 
 .facility-details p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
   margin-bottom: 8px;
 }
 
 .facility-details strong {
-  color: #172b4d;
+  color: #000000;
 }
 .error-message {
   background: #fff0f0;
-  color: #c62828;
+  color: #d30e0e !important;
   border: 1px solid #ffcaca;
   border-radius: 8px;
   padding: 12px;
@@ -136,18 +136,18 @@
 }
 
 .report-receipt p {
-  color: #44546a;
+  color: #555555;
   font-size: 14px;
   margin: 10px 0 5px;
 }
 
 .report-receipt strong {
-  color: #172b4d;
+  color: #000000;
   font-size: 16px;
 }
 
 .safety-advice {
-  background: #fff4e5;
+  background: #ffeac4;
   border-left: 4px solid #e58a00;
   border-radius: 7px;
   padding: 12px;
@@ -155,7 +155,7 @@
 }
 
 .safety-advice h3 {
-  color: #9a5700;
+  color: #000000;
   font-size: 16px;
   margin: 0 0 10px;
 }
@@ -163,4 +163,19 @@
 .submit-report:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+/* Laptop and big screens */
+@media (min-width: 900px) {
+  .report-page {
+    padding-top: 40px;
+  }
+
+  .report-container {
+    max-width: 640px;
+  }
+
+  .report-container h1 {
+    font-size: 30px;
+  }
 }

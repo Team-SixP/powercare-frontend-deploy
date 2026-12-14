@@ -1,0 +1,90 @@
+
+.qr-page {
+  min-height: 100vh;
+  padding: 25px 20px;
+  background: #e7e0ca;
+  font-family: Arial, sans-serif;
+}
+
+.qr-controls,
+.qr-card,
+.qr-print-button {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto 20px;
+}
+
+.qr-controls h1 {
+  color: #000000;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.qr-controls p {
+  color: #555555;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.qr-controls label {
+  display: block;
+  color: #000000;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 15px 0 8px;
+}
+
+.qr-controls select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dfdfdf;
+  border-radius: 9px;
+  background: #fff;
+  font-size: 14px;
+}
+
+.qr-card {
+  background: #fff;
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  color: #000000;
+}
+
+.qr-card h2 {
+  font-size: 19px;
+}
+
+.qr-card img {
+  width: 100%;
+  max-width: 320px;
+}
+
+.qr-print-button {
+  padding: 15px;
+  background: #ffa500;
+  color: #000000;
+  border: none;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Print only the QR card */
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .qr-controls,
+  .qr-print-button {
+    display: none;
+  }
+
+  .qr-page {
+    background: #fff;
+  }
+}

@@ -1,21 +1,16 @@
 
 import { useState } from 'react';
-import { useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import logo from '../../assets/powercare-logo.svg';
 import './Login.css';
 
 function Login() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-
-  const role = searchParams.get('role') || 'staff';
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
-  const roleName = role.charAt(0).toUpperCase() + role.slice(1);
 
   const handleLogin = async (event) => {
     event.preventDefault();
@@ -93,7 +88,7 @@ function Login() {
         </div>
 
         <div className="login-heading">
-          <h1>{roleName} Login</h1>
+          <h1>Staff Login</h1>
           <p>Sign in to your PowerCare NG account.</p>
         </div>
 
@@ -132,6 +127,10 @@ function Login() {
             {loading ? 'Signing in...' : 'Login'}
           </button>
         </form>
+
+        <Link to="/activate" className="login-activate">
+          First time here? Activate your account
+        </Link>
 
         <button
           type="button"

@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { categories, showLabel } from '../../labels';
 import './ReportFault.css';
 
 function ReportFault() {
@@ -34,7 +35,6 @@ function ReportFault() {
 
   fetchFacility();
 }, [qrToken]);
-  console.log('QR Token:', qrToken);
   const navigate = useNavigate();
 
   const [category, setCategory] = useState('');
@@ -43,20 +43,6 @@ function ReportFault() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [receipt, setReceipt] = useState(null);
-
-  const categories = [
-  { label: 'No power', value: 'NO_POWER' },
-  { label: 'Partial power', value: 'PARTIAL_POWER' },
-  { label: 'Voltage fluctuation', value: 'VOLTAGE_FLUCTUATION' },
-  { label: 'Socket problem', value: 'SOCKET' },
-  { label: 'Lighting problem', value: 'LIGHTING' },
-  { label: 'Switch problem', value: 'SWITCH' },
-  { label: 'Breaker keeps tripping', value: 'BREAKER_TRIPPING' },
-  { label: 'Meter problem', value: 'METER' },
-  { label: 'Wiring problem', value: 'WIRING' },
-  { label: 'Sparks or smoke', value: 'SPARKS_OR_SMOKE' },
-  { label: 'Other', value: 'OTHER' },
-];
 
   const handleImageChange = (event) => {
     setImage(event.target.files[0]);
@@ -78,25 +64,25 @@ function ReportFault() {
     return;
   }
 
+  if (image && image.size > 5 * 1024 * 1024) {
+    setSubmitError('The picture is too big. Please choose one below 5 MB.');
+    return;
+  }
+
   setSubmitting(true);
 
   try {
+    const formData = new FormData();
+    formData.append('qrToken', qrToken);
+    formData.append('category', category);
+    formData.append('description', description.trim());
+    if (image) formData.append('photos', image);
+
     const response = await fetch(
       'https://powercare-api.onrender.com/api/v1/public/reports',
       {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          qrToken,
-          category,
-          description: description.trim(),
-          reporterName: '',
-          reporterPhone: '',
-          photos: [],
-        }),
+        body: formData,
       }
     );
 
@@ -156,13 +142,15 @@ function ReportFault() {
   <div className="report-receipt">
     <h2>Report submitted successfully!</h2>
 
+    <p>Save both codes. You need them to track your report.</p>
+
     <p>Your reference number:</p>
     <strong>{receipt.reference}</strong>
 
     <p>Your tracking code:</p>
     <strong>{receipt.trackingCode}</strong>
 
-    <p>Status: {receipt.status}</p>
+    <p>Status: {showLabel(receipt.status)}</p>
 
     {receipt.isPotentiallyDangerous && (
       <div className="safety-advice">
@@ -173,10 +161,26 @@ function ReportFault() {
         ))}
       </div>
     )}
+
+    <button
+      type="button"
+      className="submit-report"
+      onClick={() =>
+        navigate('/track-report', {
+          state: {
+            reference: receipt.reference,
+            trackingCode: receipt.trackingCode,
+          },
+        })
+      }
+    >
+      Track This Report
+    </button>
   </div>
 )}
 
 
+        {facility && !receipt && (
         <form onSubmit={handleSubmit}>
           <label htmlFor="category">Select fault category</label>
 
@@ -211,7 +215,7 @@ function ReportFault() {
           <input
             id="image"
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp"
             onChange={handleImageChange}
           />
 
@@ -225,6 +229,7 @@ function ReportFault() {
             {submitting ? 'Submitting...' : 'Submit Report'}
           </button>
         </form>
+        )}
 
       </div>
     </div>

@@ -2,7 +2,7 @@
 .manager-dashboard {
   min-height: 100vh;
   padding: 25px 20px;
-  background: #f5f7fb;
+  background: #e7e0ca;
   font-family: Arial, sans-serif;
 }
 
@@ -15,28 +15,60 @@
 }
 
 .manager-header h1 {
-  color: #172b4d;
+  color: #000000;
   font-size: 25px;
   margin-bottom: 8px;
 }
 
 .manager-header p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
 }
 
 .manager-header button {
   padding: 10px 18px;
   background: #fff;
-  color: #c62828;
-  border: 1px solid #ddd;
+  color: #d30e0e;
+  border: 1px solid #dfdfdf;
   border-radius: 8px;
+  cursor: pointer;
+}
+
+.manager-danger {
+  background: #d6afaf;
+  border: 1px solid #d30e0e;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 30px;
+}
+
+.manager-danger h2 {
+  color: #a00000;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.manager-danger p {
+  color: #000000;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.manager-danger button {
+  padding: 12px 22px;
+  background: #d30e0e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .manager-overview h2,
 .manager-actions h2 {
-  color: #172b4d;
+  color: #000000;
   font-size: 19px;
   margin-bottom: 16px;
 }
@@ -50,18 +82,18 @@
 .manager-stat-card {
   background: #fff;
   padding: 20px;
-  border: 1px solid #e5eaf2;
+  border: 1px solid #dfdfdf;
   border-radius: 10px;
 }
 
 .manager-stat-card h3 {
-  color: #697586;
+  color: #555555;
   font-size: 13px;
   margin-bottom: 12px;
 }
 
 .manager-stat-card p {
-  color: #1553a5;
+  color: #000000;
   font-size: 25px;
   font-weight: 700;
 }
@@ -76,8 +108,8 @@
   padding: 15px;
   margin-bottom: 12px;
   background: #fff;
-  color: #172b4d;
-  border: 1px solid #e5eaf2;
+  color: #000000;
+  border: 1px solid #dfdfdf;
   border-radius: 9px;
   text-align: left;
   font-size: 15px;
@@ -86,8 +118,8 @@
 }
 
 .manager-actions button:hover {
-  border-color: #1553a5;
-  background: #edf4ff;
+  border-color: #ffa500;
+  background: #ffeac4;
 }
 
 @media (min-width: 700px) {
@@ -101,5 +133,34 @@
 
   .manager-actions button {
     max-width: 400px;
+  }
+}
+
+/* Laptop and big screens */
+@media (min-width: 900px) {
+  .manager-dashboard {
+    padding: 40px max(40px, calc((100% - 1200px) / 2));
+  }
+
+  .manager-header h1 {
+    font-size: 30px;
+  }
+
+  .manager-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 15px;
+  }
+
+  .manager-actions h2,
+  .manager-actions p {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+  }
+
+  .manager-actions button {
+    max-width: none;
+    margin-bottom: 0;
+    padding: 20px;
   }
 }

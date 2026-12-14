@@ -1,10 +1,15 @@
 
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { showLabel } from '../../labels';
 import './TrackReport.css';
 
 function TrackReport() {
-  const [reference, setReference] = useState('');
-  const [trackingCode, setTrackingCode] = useState('');
+  // Filled in when the resident comes from the report page
+  const { state } = useLocation();
+
+  const [reference, setReference] = useState(state?.reference || '');
+  const [trackingCode, setTrackingCode] = useState(state?.trackingCode || '');
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -89,8 +94,8 @@ function TrackReport() {
           <div className="report-result">
             <h2>Report Details</h2>
             <p><strong>Reference:</strong> {report.reference}</p>
-            <p><strong>Category:</strong> {report.category}</p>
-            <p><strong>Status:</strong> {report.status}</p>
+            <p><strong>Category:</strong> {showLabel(report.category)}</p>
+            <p><strong>Status:</strong> {showLabel(report.status)}</p>
             <p><strong>Building:</strong> {report.buildingName}</p>
             {report.unitLabel && (
               <p><strong>Flat:</strong> {report.unitLabel}</p>
@@ -101,14 +106,14 @@ function TrackReport() {
                 <h3>Linked Incident</h3>
                 <p><strong>Reference:</strong> {report.incident.reference}</p>
                 <p><strong>Title:</strong> {report.incident.title}</p>
-                <p><strong>Status:</strong> {report.incident.status}</p>
+                <p><strong>Status:</strong> {showLabel(report.incident.status)}</p>
               </div>
             )}
 
             <h3>Status History</h3>
             {report.history?.map((item, index) => (
               <p key={index}>
-                {item.status} — {new Date(item.at).toLocaleString()}
+                {showLabel(item.status)} — {new Date(item.at).toLocaleString()}
               </p>
             ))}
 
