@@ -1,4 +1,5 @@
 
+
 import { useNavigate } from 'react-router-dom';
 import logo from '../../assets/powercare-logo.svg';
 import './Home.css';
@@ -10,32 +11,40 @@ function Home() {
     <div className="home-screen">
       <div className="home-container">
 
-        {/* PowerCare Logo */}
         <div className="home-logo">
           <img src={logo} alt="PowerCare NG logo" />
           <span>Powercare NG</span>
         </div>
 
-        {/* Welcome message */}
         <div className="home-welcome">
           <h1>How can we help you today?</h1>
           <p>Choose an option below to get started.</p>
         </div>
 
-        {/* Resident section */}
         <section className="resident-section">
           <h2>I'm a resident</h2>
           <p>Need to report an electrical fault?</p>
 
-          <button
-            className="resident-button"
-            onClick={() => navigate('/scan-qr')}
-          >
-            Scan Facility QR to Report
-          </button>
+          <div className="resident-instruction">
+            <span className="qr-icon">📱</span>
+            <div>
+              <strong>Scan your QR code</strong>
+              <p>
+                Use your phone's camera to scan the QR code
+                on your building or flat. It will take you
+                directly to the fault reporting page.
+              </p>
+            </div>
+          </div>
         </section>
 
-        {/* Staff section */}
+        <button
+          className="track-button"
+          onClick={() => navigate('/track-report')}
+        >
+          Track Existing Report
+        </button>
+
         <section className="staff-section">
           <h2>Staff Login</h2>
 
@@ -79,3 +88,4 @@ function Home() {
 }
 
 export default Home;
+

@@ -1,0 +1,128 @@
+
+import { useState } from 'react';
+import './TrackReport.css';
+
+function TrackReport() {
+  const [reference, setReference] = useState('');
+  const [trackingCode, setTrackingCode] = useState('');
+  const [report, setReport] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleTrack = async (event) => {
+    event.preventDefault();
+
+    setError('');
+    setReport(null);
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        'https://powercare-api.onrender.com/api/v1/public/reports/track',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            reference: reference.trim(),
+            trackingCode: trackingCode.trim(),
+          }),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result?.error?.message || 'Unable to find this report.'
+        );
+      }
+
+      setReport(result.data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="track-page">
+      <div className="track-container">
+        <h1>Track Your Report</h1>
+        <p>
+          Enter your report reference number and tracking code
+          to check the progress of your report.
+        </p>
+
+        <form onSubmit={handleTrack}>
+          <label htmlFor="reference">Reference Number</label>
+          <input
+            id="reference"
+            type="text"
+            value={reference}
+            onChange={(event) => setReference(event.target.value)}
+            placeholder="e.g. PCN-000002"
+            required
+          />
+
+          <label htmlFor="trackingCode">Tracking Code</label>
+          <input
+            id="trackingCode"
+            type="text"
+            value={trackingCode}
+            onChange={(event) => setTrackingCode(event.target.value)}
+            placeholder="Enter your tracking code"
+            required
+          />
+
+          <button type="submit" disabled={loading}>
+            {loading ? 'Checking...' : 'Track Report'}
+          </button>
+        </form>
+
+        {error && <p className="error-message">{error}</p>}
+
+        {report && (
+          <div className="report-result">
+            <h2>Report Details</h2>
+            <p><strong>Reference:</strong> {report.reference}</p>
+            <p><strong>Category:</strong> {report.category}</p>
+            <p><strong>Status:</strong> {report.status}</p>
+            <p><strong>Building:</strong> {report.buildingName}</p>
+            {report.unitLabel && (
+              <p><strong>Flat:</strong> {report.unitLabel}</p>
+            )}
+
+            {report.incident && (
+              <div>
+                <h3>Linked Incident</h3>
+                <p><strong>Reference:</strong> {report.incident.reference}</p>
+                <p><strong>Title:</strong> {report.incident.title}</p>
+                <p><strong>Status:</strong> {report.incident.status}</p>
+              </div>
+            )}
+
+            <h3>Status History</h3>
+            {report.history?.map((item, index) => (
+              <p key={index}>
+                {item.status} — {new Date(item.at).toLocaleString()}
+              </p>
+            ))}
+
+            {report.resolvedAt && (
+              <p>
+                <strong>Resolved:</strong>{' '}
+                {new Date(report.resolvedAt).toLocaleString()}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default TrackReport;

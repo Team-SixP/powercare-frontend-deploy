@@ -1,0 +1,243 @@
+
+.technician-dashboard {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f7f9fc;
+  color: #172b4d;
+}
+
+.technician-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.technician-dashboard-eyebrow {
+  color: #16845b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.technician-dashboard-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.technician-dashboard-header p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.technician-dashboard-refresh {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid #dce4ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #263b53;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.technician-dashboard-refresh:hover {
+  background: #f0f5f9;
+}
+
+.technician-dashboard-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.technician-dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 38px;
+}
+
+.technician-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 23px 20px;
+  border: 1px solid #e3e9ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.technician-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  border-radius: 11px;
+}
+
+.technician-stat-icon.green {
+  background: #e6f5ee;
+  color: #16845b;
+}
+
+.technician-stat-icon.blue {
+  background: #e5f0ff;
+  color: #2871c8;
+}
+
+.technician-stat-icon.purple {
+  background: #f0eaff;
+  color: #7952b3;
+}
+
+.technician-stat-icon.orange {
+  background: #fff1df;
+  color: #d17a18;
+}
+
+.technician-stat-card p {
+  margin: 0 0 7px;
+  color: #718096;
+  font-size: 13px;
+}
+
+.technician-stat-card h2 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.technician-dashboard-section {
+  margin-top: 15px;
+}
+
+.technician-section-heading {
+  margin-bottom: 18px;
+}
+
+.technician-section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.technician-section-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.technician-work-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px;
+  border: 1px solid #e3e9ef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.technician-work-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #e6f5ee;
+  color: #16845b;
+}
+
+.technician-work-content {
+  flex: 1;
+}
+
+.technician-work-content h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.technician-work-content p {
+  max-width: 550px;
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.technician-work-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #16845b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.technician-work-button:hover {
+  background: #116b49;
+}
+
+.technician-dashboard-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid #fed7d7;
+  border-radius: 9px;
+  background: #fff5f5;
+  color: #c53030;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .technician-dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .technician-dashboard {
+    padding: 22px 15px;
+  }
+
+  .technician-dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .technician-dashboard-header h1 {
+    font-size: 25px;
+  }
+
+  .technician-dashboard-stats {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .technician-work-card {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .technician-work-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,105 @@
+
+.manager-dashboard {
+  min-height: 100vh;
+  padding: 25px 20px;
+  background: #f5f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.manager-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.manager-header h1 {
+  color: #172b4d;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.manager-header p {
+  color: #697586;
+  font-size: 14px;
+}
+
+.manager-header button {
+  padding: 10px 18px;
+  background: #fff;
+  color: #c62828;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.manager-overview h2,
+.manager-actions h2 {
+  color: #172b4d;
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+.manager-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.manager-stat-card {
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+}
+
+.manager-stat-card h3 {
+  color: #697586;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.manager-stat-card p {
+  color: #1553a5;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.manager-actions {
+  margin-top: 30px;
+}
+
+.manager-actions button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 12px;
+  background: #fff;
+  color: #172b4d;
+  border: 1px solid #e5eaf2;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.manager-actions button:hover {
+  border-color: #1553a5;
+  background: #edf4ff;
+}
+
+@media (min-width: 700px) {
+  .manager-dashboard {
+    padding: 40px;
+  }
+
+  .manager-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .manager-actions button {
+    max-width: 400px;
+  }
+}

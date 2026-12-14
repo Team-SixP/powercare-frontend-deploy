@@ -148,3 +148,20 @@
     font-size: 24px;
   }
 }
+.track-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #ffffff;
+  color: #1553a5;
+  border: 1px solid #1553a5;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.track-button:hover {
+  background: #edf4ff;
+}

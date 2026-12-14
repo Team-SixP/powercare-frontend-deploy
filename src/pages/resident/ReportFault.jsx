@@ -40,35 +40,81 @@ function ReportFault() {
   const [category, setCategory] = useState('');
   const [description, setDescription] = useState('');
   const [image, setImage] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [receipt, setReceipt] = useState(null);
 
   const categories = [
-    'No power',
-    'Partial power',
-    'Voltage fluctuation',
-    'Socket problem',
-    'Lighting problem',
-    'Switch problem',
-    'Breaker keeps tripping',
-    'Meter problem',
-    'Wiring problem',
-    'Sparks or smoke',
-    'Other',
-  ];
+  { label: 'No power', value: 'NO_POWER' },
+  { label: 'Partial power', value: 'PARTIAL_POWER' },
+  { label: 'Voltage fluctuation', value: 'VOLTAGE_FLUCTUATION' },
+  { label: 'Socket problem', value: 'SOCKET' },
+  { label: 'Lighting problem', value: 'LIGHTING' },
+  { label: 'Switch problem', value: 'SWITCH' },
+  { label: 'Breaker keeps tripping', value: 'BREAKER_TRIPPING' },
+  { label: 'Meter problem', value: 'METER' },
+  { label: 'Wiring problem', value: 'WIRING' },
+  { label: 'Sparks or smoke', value: 'SPARKS_OR_SMOKE' },
+  { label: 'Other', value: 'OTHER' },
+];
 
   const handleImageChange = (event) => {
     setImage(event.target.files[0]);
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  const handleSubmit = async (event) => {
+  event.preventDefault();
 
-    if (!category || !description.trim()) {
-      alert('Please select a fault category and describe the problem.');
-      return;
+  setSubmitError('');
+  setReceipt(null);
+
+  if (!category || !description.trim()) {
+    setSubmitError('Please select a category and describe the problem.');
+    return;
+  }
+
+  if (description.trim().length < 10) {
+    setSubmitError('Please describe the problem using at least 10 characters.');
+    return;
+  }
+
+  setSubmitting(true);
+
+  try {
+    const response = await fetch(
+      'https://powercare-api.onrender.com/api/v1/public/reports',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          qrToken,
+          category,
+          description: description.trim(),
+          reporterName: '',
+          reporterPhone: '',
+          photos: [],
+        }),
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result?.error?.message || 'Unable to submit your report.'
+      );
     }
 
-    alert('Your report form is ready. Backend submission will be connected next.');
-  };
+    setReceipt(result.data);
+  } catch (err) {
+    setSubmitError(err.message);
+  } finally {
+    setSubmitting(false);
+  }
+};
 
   return (
     <div className="report-page">
@@ -101,22 +147,53 @@ function ReportFault() {
            </div>
         )}
 
+
+        {submitError && (
+  <p className="error-message">{submitError}</p>
+)}
+
+{receipt && (
+  <div className="report-receipt">
+    <h2>Report submitted successfully!</h2>
+
+    <p>Your reference number:</p>
+    <strong>{receipt.reference}</strong>
+
+    <p>Your tracking code:</p>
+    <strong>{receipt.trackingCode}</strong>
+
+    <p>Status: {receipt.status}</p>
+
+    {receipt.isPotentiallyDangerous && (
+      <div className="safety-advice">
+        <h3>Important safety advice</h3>
+
+        {receipt.safetyAdvice?.map((advice, index) => (
+          <p key={index}>{advice}</p>
+        ))}
+      </div>
+    )}
+  </div>
+)}
+
+
         <form onSubmit={handleSubmit}>
           <label htmlFor="category">Select fault category</label>
 
-          <select
-            id="category"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            required
-          >
-            <option value="">Choose a fault category</option>
-            {categories.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
+        <select
+          id="category"
+          value={category}
+          onChange={(event) => setCategory(event.target.value)}
+          required
+        >
+          <option value="">Choose a fault category</option>
+
+          {categories.map((item) => (
+            <option key={item.value} value={item.value}>
+            {item.label}
+            </option>
             ))}
-          </select>
+        </select>
 
           <label htmlFor="description">Describe the problem</label>
 
@@ -140,8 +217,12 @@ function ReportFault() {
 
           {image && <p>Selected image: {image.name}</p>}
 
-          <button type="submit" className="submit-report">
-            Submit Report
+          <button
+            type="submit"
+            className="submit-report"
+            disabled={submitting}
+            >
+            {submitting ? 'Submitting...' : 'Submit Report'}
           </button>
         </form>
 

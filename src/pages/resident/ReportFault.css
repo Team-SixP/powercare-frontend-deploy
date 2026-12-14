@@ -110,3 +110,57 @@
 .facility-details strong {
   color: #172b4d;
 }
+.error-message {
+  background: #fff0f0;
+  color: #c62828;
+  border: 1px solid #ffcaca;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.report-receipt {
+  background: #f0fff4;
+  border: 1px solid #b7e4c7;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+
+.report-receipt h2 {
+  color: #176b3a;
+  font-size: 19px;
+  margin: 0 0 15px;
+}
+
+.report-receipt p {
+  color: #44546a;
+  font-size: 14px;
+  margin: 10px 0 5px;
+}
+
+.report-receipt strong {
+  color: #172b4d;
+  font-size: 16px;
+}
+
+.safety-advice {
+  background: #fff4e5;
+  border-left: 4px solid #e58a00;
+  border-radius: 7px;
+  padding: 12px;
+  margin-top: 18px;
+}
+
+.safety-advice h3 {
+  color: #9a5700;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.submit-report:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
