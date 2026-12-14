@@ -1,59 +1,64 @@
 
-import { useEffect } from 'react';
-import { Html5QrcodeScanner } from 'html5-qrcode';
+import { useEffect, useState } from 'react';
+import { Html5Qrcode } from 'html5-qrcode';
 import { useNavigate } from 'react-router-dom';
 import './ScanQR.css';
 
 function ScanQR() {
   const navigate = useNavigate();
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    const scanner = new Html5QrcodeScanner(
-      'qr-reader',
-      {
-        fps: 10,
-        qrbox: { width: 250, height: 250 },
-        rememberLastUsedCamera: true,
-      },
-      false
-    );
+    const scanner = new Html5Qrcode('qr-reader');
+    let finished = false;
 
-    scanner.render(
-      (decodedText) => {
-        try {
-          const scannedUrl = new URL(decodedText);
+    const handleScan = (decodedText) => {
+      if (finished) return;
 
-          if (
-            scannedUrl.origin === window.location.origin &&
-            scannedUrl.pathname.startsWith('/report/')
-          ) {
-            scanner.clear();
-            navigate(
-              scannedUrl.pathname + scannedUrl.search + scannedUrl.hash
-            );
-          } else {
-            alert('This is not a valid PowerCare facility QR code.');
-          }
-        } catch {
-          alert('Invalid QR code. Please scan a valid facility QR code.');
-        }
-      },
+      // Our QR codes look like https://our-site/report/abc123
+      const qrToken = decodedText.match(/\/report\/([\w-]+)$/)?.[1];
+
+      if (!qrToken) {
+        setError('This is not a PowerCare QR code. Please try another one.');
+        return;
+      }
+
+      finished = true;
+      navigate(`/report/${qrToken}`);
+    };
+
+    // "environment" means the back camera
+    const starting = scanner.start(
+      { facingMode: 'environment' },
+      { fps: 10, qrbox: { width: 230, height: 230 } },
+      handleScan,
       () => {}
     );
 
+    starting.catch(() => {
+      if (!finished) {
+        setError(
+          'We could not open your camera. Please allow camera access and refresh the page, or scan the code with your normal phone camera.'
+        );
+      }
+    });
+
+    // Turn the camera off when leaving the page
     return () => {
-      scanner.clear().catch(() => {});
+      finished = true;
+      starting.then(() => scanner.stop()).catch(() => {});
     };
   }, [navigate]);
 
   return (
     <div className="scan-screen">
       <div className="scan-container">
-        <h1>Scan Facility QR Code</h1>
+        <h1>Scan QR Code</h1>
         <p>
-          Point your camera at your estate or facility QR code
-          to begin reporting an electrical fault.
+          Point your camera at the QR code on your building or flat.
         </p>
+
+        {error && <p className="error-message">{error}</p>}
 
         <div id="qr-reader"></div>
 
