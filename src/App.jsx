@@ -2,6 +2,7 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import Splash from './components/common/Splash';
 import Home from './components/common/Home';
+import ScanQR from './components/common/ScanQR';
 import ReportFault from './pages/resident/ReportFault';
 import Login from './pages/auth/Login';
 import Activate from './pages/auth/Activate';
@@ -41,6 +42,7 @@ function App() {
       {/* Normal website entry */}
       <Route path="/" element={<Splash />} />
       <Route path="/home" element={<Home />} />
+      <Route path="/scan" element={<ScanQR />} />
 
       {/* Staff authentication */}
       <Route path="/login" element={<Login />} />

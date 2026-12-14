@@ -25,17 +25,17 @@ function Home() {
           <h2>I'm a resident</h2>
           <p>Need to report an electrical fault?</p>
 
-          <div className="resident-instruction">
-            <span className="qr-icon">📱</span>
-            <div>
-              <strong>Scan your QR code</strong>
-              <p>
-                Use your phone's camera to scan the QR code
-                on your building or flat. It will take you
-                directly to the fault reporting page.
-              </p>
-            </div>
-          </div>
+          <button
+            className="resident-button"
+            onClick={() => navigate('/scan')}
+          >
+            Scan QR Code
+          </button>
+
+          <p className="resident-hint">
+            The QR code is on your building or flat.
+            You can also scan it with your phone's camera.
+          </p>
         </section>
 
         <button

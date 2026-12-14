@@ -82,6 +82,10 @@
   cursor: pointer;
 }
 
+.resident-section .resident-hint {
+  margin: 10px 0 0;
+}
+
 /* Staff options */
 .staff-section {
   display: flex;
