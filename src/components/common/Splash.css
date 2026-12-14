@@ -11,9 +11,9 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #e7e0ca;
+  background: linear-gradient(135deg, #071b3d, #123f78, #071b3d);
   font-family: Arial, sans-serif;
-  color: #000000;
+  color: #ffffff;
   text-align: center;
 }
 
@@ -35,7 +35,7 @@
 .splash-content h1 {
   font-size: 32px;
   font-weight: 700;
-  color: #000000;
+  color: #ffffff;
   margin: 0 0 12px;
 }
 
@@ -43,5 +43,5 @@
   font-size: 15px;
   line-height: 1.6;
   max-width: 350px;
-  color: #555555;
+  color: #e0eaff;
 }
