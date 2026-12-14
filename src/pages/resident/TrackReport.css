@@ -1,7 +1,7 @@
 
 .track-page {
   min-height: 100vh;
-  background: #fffdf5;
+  background: #e7e0ca;
   padding: 30px 18px;
   font-family: Arial, sans-serif;
 }
@@ -12,13 +12,13 @@
 }
 
 .track-container h1 {
-  color: #172b4d;
+  color: #000000;
   font-size: 25px;
   margin-bottom: 10px;
 }
 
 .track-container > p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
   line-height: 1.5;
   margin-bottom: 25px;
@@ -31,7 +31,7 @@
 }
 
 .track-container label {
-  color: #172b4d;
+  color: #000000;
   font-size: 14px;
   font-weight: 600;
   margin-top: 8px;
@@ -40,7 +40,7 @@
 .track-container input {
   width: 100%;
   padding: 13px;
-  border: 1px solid #dedede;
+  border: 1px solid #dfdfdf;
   border-radius: 9px;
   background: #fff;
   font-size: 14px;
@@ -49,15 +49,15 @@
 
 .track-container input:focus {
   outline: none;
-  border-color: #1558e8;
+  border-color: #ffa500;
 }
 
 .track-container button {
   width: 100%;
   padding: 15px;
   margin-top: 15px;
-  background: #f4b400;
-  color: #172b4d;
+  background: #ffa500;
+  color: #000000;
   border: none;
   border-radius: 9px;
   font-size: 15px;
@@ -72,7 +72,7 @@
 
 .report-result {
   background: #fff;
-  border: 1px solid #e5eaf2;
+  border: 1px solid #dfdfdf;
   border-radius: 10px;
   padding: 18px;
   margin-top: 25px;
@@ -81,15 +81,30 @@
 
 .report-result h2,
 .report-result h3 {
-  color: #172b4d;
+  color: #000000;
 }
 
 .report-result p {
-  color: #697586;
+  color: #555555;
   font-size: 14px;
   line-height: 1.6;
 }
 
 .report-result strong {
-  color: #172b4d;
+  color: #000000;
+}
+
+/* Laptop and big screens */
+@media (min-width: 900px) {
+  .track-page {
+    padding-top: 40px;
+  }
+
+  .track-container {
+    max-width: 640px;
+  }
+
+  .track-container h1 {
+    font-size: 30px;
+  }
 }

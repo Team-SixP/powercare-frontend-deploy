@@ -46,38 +46,16 @@ function Home() {
         </button>
 
         <section className="staff-section">
-          <h2>Staff Login</h2>
+          <h2>I'm a staff member</h2>
 
           <button
             className="staff-option"
-            onClick={() => navigate('/login?role=manager')}
+            onClick={() => navigate('/login')}
           >
             <span className="staff-icon">👤</span>
             <span>
-              <strong>Manager</strong>
-              <small>Manage incidents and technicians</small>
-            </span>
-          </button>
-
-          <button
-            className="staff-option"
-            onClick={() => navigate('/login?role=technician')}
-          >
-            <span className="staff-icon">🔧</span>
-            <span>
-              <strong>Technician</strong>
-              <small>View and resolve assigned incidents</small>
-            </span>
-          </button>
-
-          <button
-            className="staff-option"
-            onClick={() => navigate('/login?role=admin')}
-          >
-            <span className="staff-icon">🛡️</span>
-            <span>
-              <strong>Admin</strong>
-              <small>Manage staff and accounts</small>
+              <strong>Staff Login</strong>
+              <small>For managers, technicians and admins</small>
             </span>
           </button>
         </section>

@@ -1,9 +1,9 @@
 
 .technician-job-details {
   min-height: 100vh;
-  background: #f5f7fb;
+  background: #e7e0ca;
   padding: 32px 20px;
-  color: #1e293b;
+  color: #000000;
 }
 
 .tjd-container {
@@ -18,25 +18,26 @@
   margin-bottom: 30px;
 }
 
-.tjd-back {
+.tjd-back-button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   border: none;
   background: transparent;
-  color: #475569;
+  color: #555555;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  margin-bottom: 20px;
 }
 
-.tjd-back:hover {
-  color: #0f766e;
+.tjd-back-button:hover {
+  color: #000000;
 }
 
 .tjd-page-label {
   font-size: 14px;
-  color: #64748b;
+  color: #555555;
 }
 
 .tjd-title-section {
@@ -48,7 +49,7 @@
 }
 
 .tjd-reference {
-  color: #0f766e;
+  color: #000000;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -57,12 +58,12 @@
 .tjd-title-section h1 {
   margin: 9px 0;
   font-size: 28px;
-  color: #172033;
+  color: #000000;
 }
 
 .tjd-title-section p,
 .tjd-card > p {
-  color: #64748b;
+  color: #555555;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -73,18 +74,18 @@
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  background: #e2e8f0;
-  color: #475569;
+  background: #ffeac4;
+  color: #555555;
 }
 
 .tjd-status.in_progress {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .tjd-status.awaiting_confirmation {
-  background: #fef3c7;
-  color: #92400e;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .tjd-status.confirmed {
@@ -108,7 +109,7 @@
 
 .tjd-card {
   background: #ffffff;
-  border: 1px solid #e8edf3;
+  border: 1px solid #dfdfdf;
   border-radius: 14px;
   padding: 24px;
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
@@ -120,15 +121,15 @@
   gap: 10px;
   margin: 0 0 20px;
   font-size: 17px;
-  color: #1e293b;
+  color: #000000;
 }
 
 .tjd-card h2 svg {
-  color: #0f766e;
+  color: #000000;
 }
 
 .tjd-description {
-  margin-bottom: 22px;
+  margin-top: 22px;
   line-height: 1.7;
 }
 
@@ -138,6 +139,14 @@
   gap: 22px;
 }
 
+.tjd-info-grid small,
+.tjd-location small {
+  display: block;
+  color: #555555;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+
 .tjd-info-item {
   display: flex;
   flex-direction: column;
@@ -145,13 +154,13 @@
 }
 
 .tjd-info-item span {
-  color: #64748b;
+  color: #555555;
   font-size: 12px;
 }
 
 .tjd-info-item strong {
   font-size: 14px;
-  color: #334155;
+  color: #555555;
   text-transform: capitalize;
 }
 
@@ -160,27 +169,27 @@
   align-items: center;
   gap: 13px;
   padding: 16px;
-  background: #f0fdfa;
+  background: #faf8f2;
   border-radius: 10px;
-  color: #0f766e;
+  color: #000000;
 }
 
 .tjd-location strong {
-  color: #1e293b;
+  color: #000000;
   font-size: 14px;
 }
 
 .tjd-location p {
   margin: 5px 0 0;
-  color: #64748b;
+  color: #555555;
   font-size: 13px;
 }
 
 .tjd-manager-note {
   margin-top: 22px;
   padding: 17px;
-  background: #f8fafc;
-  border-left: 3px solid #0f766e;
+  background: #faf8f2;
+  border-left: 3px solid #ffa500;
   border-radius: 5px;
 }
 
@@ -190,7 +199,7 @@
 
 .tjd-manager-note p {
   margin: 9px 0 0;
-  color: #64748b;
+  color: #555555;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -204,7 +213,7 @@
   margin: 15px 0 9px;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: #555555;
 }
 
 .tjd-action-card textarea {
@@ -213,7 +222,7 @@
   min-height: 115px;
   resize: vertical;
   padding: 13px;
-  border: 1px solid #dbe2ea;
+  border: 1px solid #dfdfdf;
   border-radius: 9px;
   outline: none;
   font-family: inherit;
@@ -222,14 +231,14 @@
 }
 
 .tjd-action-card textarea:focus {
-  border-color: #0f766e;
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+  border-color: #ffa500;
+  box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.25);
 }
 
 .tjd-action-card small {
   display: block;
   margin-top: 7px;
-  color: #94a3b8;
+  color: #555555;
   font-size: 12px;
 }
 
@@ -242,8 +251,8 @@
   padding: 13px 22px;
   border: none;
   border-radius: 8px;
-  background: #0f766e;
-  color: #ffffff;
+  background: #ffa500;
+  color: #000000;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -251,7 +260,7 @@
 }
 
 .tjd-primary-btn:hover {
-  background: #115e59;
+  background: #e69500;
 }
 
 .tjd-success,
@@ -269,9 +278,9 @@
 }
 
 .tjd-awaiting {
-  background: #fffbeb;
+  background: #ffeac4;
   border-color: #fde68a;
-  color: #92400e;
+  color: #000000;
 }
 
 .tjd-awaiting h3 {
@@ -287,7 +296,7 @@
   padding: 11px;
   border-radius: 7px;
   background: #fef2f2;
-  color: #b91c1c;
+  color: #d30e0e;
   font-size: 13px;
 }
 
@@ -306,46 +315,46 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #e2e8f0;
-  color: #64748b;
+  background: #ffeac4;
+  color: #555555;
   font-size: 12px;
   font-weight: 700;
 }
 
 .tjd-progress-item > span.active,
 .tjd-progress-item > span.completed {
-  background: #0f766e;
-  color: #ffffff;
+  background: #ffa500;
+  color: #000000;
 }
 
 .tjd-progress-item strong {
   display: block;
   font-size: 13px;
-  color: #334155;
+  color: #555555;
 }
 
 .tjd-progress-item small {
   display: block;
   margin-top: 5px;
-  color: #94a3b8;
+  color: #555555;
   font-size: 11px;
   line-height: 1.5;
 }
 
 .tjd-help-card {
-  background: #f0fdfa;
-  border-color: #ccfbf1;
+  background: #faf8f2;
+  border-color: #ffeac4;
 }
 
 .tjd-help-card h3 {
   margin: 0 0 10px;
-  color: #0f766e;
+  color: #000000;
   font-size: 15px;
 }
 
 .tjd-help-card p {
   margin: 0;
-  color: #475569;
+  color: #555555;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -389,5 +398,24 @@
 
   .tjd-primary-btn {
     width: 100%;
+  }
+}
+
+/* Laptop and big screens */
+@media (min-width: 900px) {
+  .tjd-title-section {
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 20px;
+    margin-bottom: 0;
+  }
+
+  .tjd-reference {
+    width: 100%;
+  }
+
+  .tjd-location {
+    gap: 60px;
   }
 }

@@ -9,9 +9,9 @@ import {
   AlertCircle,
   ChevronRight,
 } from 'lucide-react';
+import { authFetch } from '../../authFetch';
+import { showLabel } from '../../labels';
 import './TechnicianJobs.css';
-
-const API = 'https://powercare-api.onrender.com/api/v1';
 
 function TechnicianJobs() {
   const navigate = useNavigate();
@@ -28,18 +28,12 @@ function TechnicianJobs() {
       const token = localStorage.getItem('powercareToken');
 
       if (!token) {
-        navigate('/login?role=technician');
+        navigate('/login');
         return;
       }
 
-      const response = await fetch(
-        `${API}/assignments/mine?page=1&pageSize=20`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/json',
-          },
-        }
+      const response = await authFetch(
+        '/assignments/mine?page=1&pageSize=20'
       );
 
       const result = await response.json();
@@ -78,6 +72,14 @@ function TechnicianJobs() {
 
   return (
     <div className="technician-jobs-page">
+      <button
+        type="button"
+        className="back-button"
+        onClick={() => navigate('/technician/dashboard')}
+      >
+        ← Back
+      </button>
+
       <div className="technician-jobs-header">
         <div>
           <span className="technician-eyebrow">TECHNICIAN PORTAL</span>
@@ -139,7 +141,7 @@ function TechnicianJobs() {
                       job.state
                     )}`}
                   >
-                    {job.state?.replaceAll('_', ' ')}
+                    {showLabel(job.state)}
                   </span>
                 </div>
 

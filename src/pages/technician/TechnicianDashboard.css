@@ -2,8 +2,8 @@
 .technician-dashboard {
   min-height: 100vh;
   padding: 32px;
-  background: #f7f9fc;
-  color: #172b4d;
+  background: #e7e0ca;
+  color: #000000;
 }
 
 .technician-dashboard-header {
@@ -15,7 +15,7 @@
 }
 
 .technician-dashboard-eyebrow {
-  color: #16845b;
+  color: #000000;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -29,7 +29,7 @@
 
 .technician-dashboard-header p {
   margin: 0;
-  color: #718096;
+  color: #555555;
   font-size: 14px;
 }
 
@@ -38,17 +38,17 @@
   align-items: center;
   gap: 9px;
   padding: 11px 18px;
-  border: 1px solid #dce4ed;
+  border: 1px solid #dfdfdf;
   border-radius: 8px;
   background: #fff;
-  color: #263b53;
+  color: #000000;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .technician-dashboard-refresh:hover {
-  background: #f0f5f9;
+  background: #ffeac4;
 }
 
 .technician-dashboard-refresh:disabled {
@@ -68,7 +68,7 @@
   align-items: center;
   gap: 15px;
   padding: 23px 20px;
-  border: 1px solid #e3e9ef;
+  border: 1px solid #dfdfdf;
   border-radius: 12px;
   background: #fff;
 }
@@ -84,34 +84,34 @@
 }
 
 .technician-stat-icon.green {
-  background: #e6f5ee;
-  color: #16845b;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .technician-stat-icon.blue {
-  background: #e5f0ff;
-  color: #2871c8;
+  background: #c0e5fe;
+  color: #000000;
 }
 
 .technician-stat-icon.purple {
-  background: #f0eaff;
-  color: #7952b3;
+  background: #c0e5fe;
+  color: #000000;
 }
 
 .technician-stat-icon.orange {
-  background: #fff1df;
-  color: #d17a18;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .technician-stat-card p {
   margin: 0 0 7px;
-  color: #718096;
+  color: #555555;
   font-size: 13px;
 }
 
 .technician-stat-card h2 {
   margin: 0;
-  color: #172b4d;
+  color: #000000;
   font-size: 27px;
   font-weight: 700;
 }
@@ -131,7 +131,7 @@
 
 .technician-section-heading p {
   margin: 0;
-  color: #718096;
+  color: #555555;
   font-size: 14px;
 }
 
@@ -140,7 +140,7 @@
   align-items: center;
   gap: 20px;
   padding: 25px;
-  border: 1px solid #e3e9ef;
+  border: 1px solid #dfdfdf;
   border-radius: 12px;
   background: #fff;
 }
@@ -153,8 +153,8 @@
   height: 55px;
   flex-shrink: 0;
   border-radius: 12px;
-  background: #e6f5ee;
-  color: #16845b;
+  background: #ffeac4;
+  color: #000000;
 }
 
 .technician-work-content {
@@ -169,7 +169,7 @@
 .technician-work-content p {
   max-width: 550px;
   margin: 0;
-  color: #718096;
+  color: #555555;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -181,15 +181,15 @@
   padding: 12px 18px;
   border: none;
   border-radius: 8px;
-  background: #16845b;
-  color: #fff;
+  background: #ffa500;
+  color: #000000;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .technician-work-button:hover {
-  background: #116b49;
+  background: #e69500;
 }
 
 .technician-dashboard-error {
@@ -201,7 +201,7 @@
   border: 1px solid #fed7d7;
   border-radius: 9px;
   background: #fff5f5;
-  color: #c53030;
+  color: #d30e0e;
   font-size: 14px;
 }
 
@@ -239,5 +239,16 @@
   .technician-work-button {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* Laptop and big screens */
+@media (min-width: 900px) {
+  .technician-dashboard {
+    padding: 40px max(40px, calc((100% - 1200px) / 2));
+  }
+
+  .technician-dashboard-header > div {
+    margin-right: auto;
   }
 }

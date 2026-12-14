@@ -1,8 +1,10 @@
 
 
+import { showLabel } from '../../labels';
 import './Incidents.css';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { authFetch } from '../../authFetch';
 
 function Incidents() {
   const [incidents, setIncidents] = useState([]);
@@ -13,16 +15,8 @@ function Incidents() {
   useEffect(() => {
     const fetchIncidents = async () => {
       try {
-        const token = localStorage.getItem('powercareToken');
-
-        const response = await fetch(
-          'https://powercare-api.onrender.com/api/v1/incidents?status=REPORTED,ASSIGNED,IN_PROGRESS&page=1&pageSize=20',
-          {
-            headers: {
-              Accept: 'application/json',
-              Authorization: `Bearer ${token}`,
-            },
-          }
+        const response = await authFetch(
+          '/incidents?status=REPORTED,ASSIGNED,IN_PROGRESS&page=1&pageSize=20'
         );
 
         const result = await response.json();
@@ -46,6 +40,14 @@ function Incidents() {
 
   return (
     <div className="incidents-page">
+      <button
+        type="button"
+        className="back-button"
+        onClick={() => navigate('/manager/dashboard')}
+      >
+        ← Back
+      </button>
+
       <h1>Incidents</h1>
       <p>Review and manage reported electrical incidents.</p>
 
@@ -71,8 +73,8 @@ function Incidents() {
 
             <p><strong>Reference:</strong> {incident.reference}</p>
             <p><strong>Building:</strong> {incident.building?.name || 'N/A'}</p>
-            <p><strong>Status:</strong> {incident.status}</p>
-            <p><strong>Type:</strong> {incident.type}</p>
+            <p><strong>Status:</strong> {showLabel(incident.status)}</p>
+            <p><strong>Type:</strong> {showLabel(incident.type)}</p>
             <p><strong>Reports:</strong> {incident.reportCount}</p>
             <p><strong>Affected flats:</strong> {incident.affectedUnitCount}</p>
 
