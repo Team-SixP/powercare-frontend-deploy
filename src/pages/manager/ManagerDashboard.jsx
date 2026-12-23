@@ -1,8 +1,26 @@
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AlertTriangle, ChevronRight } from 'lucide-react';
 import { authFetch, logout } from '../../authFetch';
+import ReportsTrend from './ReportsTrend';
 import './ManagerDashboard.css';
+
+// "Good morning", "Good afternoon" or "Good evening" by the local time
+const greeting = () => {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+};
+
+// 42.1 hours -> "42 hrs", 60 hours -> "2.5 days"
+const formatFixTime = (hours) => {
+  if (hours === null || hours === undefined) return '--';
+  if (hours < 1) return `${Math.round(hours * 60)} mins`;
+  if (hours < 48) return `${Math.round(hours)} hrs`;
+  return `${(hours / 24).toFixed(1)} days`;
+};
 
 function ManagerDashboard() {
   const navigate = useNavigate();
@@ -10,7 +28,9 @@ function ManagerDashboard() {
   const estate = user?.estates?.[0];
   const estateId = estate?.id;
 
-  const [totals, setTotals] = useState(null);
+  const firstName = user?.fullName?.split(' ')[0];
+
+  const [summary, setSummary] = useState(null);
   const [dangerReport, setDangerReport] = useState(null);
   const [finishedJobs, setFinishedJobs] = useState([]);
   const [error, setError] = useState('');
@@ -35,13 +55,13 @@ function ManagerDashboard() {
           return result.data;
         };
 
-        const [summary, dangerous, jobs] = await Promise.all([
+        const [summaryData, dangerous, jobs] = await Promise.all([
           load(`/analytics/summary?estateId=${estateId}`),
           load(`/reports?estateId=${estateId}&dangerous=true&status=REPORTED&pageSize=1`),
           load(`/assignments?estateId=${estateId}&state=AWAITING_CONFIRMATION`),
         ]);
 
-        setTotals(summary.totals);
+        setSummary(summaryData);
         setDangerReport(dangerous[0]);
         setFinishedJobs(jobs);
       } catch (err) {
@@ -52,6 +72,16 @@ function ManagerDashboard() {
     fetchDashboard();
   }, [estateId]);
 
+  const totals = summary?.totals;
+
+  // Each card opens the list behind its number
+  const stats = [
+    { label: 'Open Reports', value: totals?.openReports, to: '/manager/reports' },
+    { label: 'Active Incidents', value: totals?.openIncidents, to: '/manager/incidents' },
+    { label: 'Jobs in Progress', value: totals?.jobsInProgress, to: '/manager/reports' },
+    { label: 'Repeat Faults', value: totals?.openRecurrenceAlerts, to: '/manager/alerts' },
+  ];
+
   const handleLogout = async () => {
     await logout();
     navigate('/home');
@@ -61,8 +91,11 @@ function ManagerDashboard() {
     <div className="manager-dashboard">
       <header className="manager-header">
         <div>
-          <h1>Manager Dashboard</h1>
-          <p>{estate?.name}</p>
+          <h1>
+            {greeting()}
+            {firstName ? `, ${firstName}` : ''}
+          </h1>
+          <p>{estate?.name ? `${estate.name} · Manager dashboard` : 'Manager dashboard'}</p>
         </div>
 
         <button onClick={handleLogout}>
@@ -73,8 +106,11 @@ function ManagerDashboard() {
       {error && <p className="error-message">{error}</p>}
 
       {dangerReport && (
-        <section className="manager-danger">
-          <h2>Possible danger</h2>
+        <section className="manager-danger" role="alert">
+          <h2>
+            <AlertTriangle size={20} aria-hidden="true" />
+            Possible danger
+          </h2>
           <p>
             {dangerReport.description} — {dangerReport.location.buildingName}
             {dangerReport.location.unitLabel &&
@@ -91,27 +127,28 @@ function ManagerDashboard() {
         <h2>Overview</h2>
 
         <div className="manager-stats">
-          <div className="manager-stat-card">
-            <h3>Open Reports</h3>
-            <p>{totals?.openReports ?? '--'}</p>
-          </div>
+          {stats.map((stat) => (
+            <button
+              key={stat.label}
+              type="button"
+              className="manager-stat-card"
+              onClick={() => navigate(stat.to)}
+            >
+              <h3>{stat.label}</h3>
+              <p>{stat.value ?? '--'}</p>
+              <ChevronRight className="stat-arrow" size={18} aria-hidden="true" />
+            </button>
+          ))}
 
-          <div className="manager-stat-card">
-            <h3>Active Incidents</h3>
-            <p>{totals?.openIncidents ?? '--'}</p>
-          </div>
-
-          <div className="manager-stat-card">
-            <h3>Jobs in Progress</h3>
-            <p>{totals?.jobsInProgress ?? '--'}</p>
-          </div>
-
-          <div className="manager-stat-card">
-            <h3>Repeat Faults</h3>
-            <p>{totals?.openRecurrenceAlerts ?? '--'}</p>
+          <div className="manager-stat-card stat-fix-time">
+            <h3>Average Fix Time</h3>
+            <p>{formatFixTime(summary?.averageResolutionHours)}</p>
+            <small>From report to fixed, last 30 days</small>
           </div>
         </div>
       </section>
+
+      <ReportsTrend days={summary?.reportsPerDay} />
 
       {finishedJobs.length > 0 && (
         <section className="manager-actions">
@@ -143,10 +180,6 @@ function ManagerDashboard() {
 
         <button onClick={() => navigate('/manager/reports')}>
           View Reports
-        </button>
-
-        <button onClick={() => navigate('/manager/alerts')}>
-          Repeat Faults
         </button>
 
         <button onClick={() => navigate('/manager/qr-codes')}>

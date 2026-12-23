@@ -35,21 +35,24 @@
 }
 
 .manager-danger {
-  background: #d6afaf;
-  border: 1px solid #d30e0e;
+  background: #d30e0e;
   border-radius: 10px;
   padding: 18px;
   margin-bottom: 30px;
+  box-shadow: 0 6px 18px rgba(211, 14, 14, 0.25);
 }
 
 .manager-danger h2 {
-  color: #a00000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
   font-size: 19px;
   margin-bottom: 10px;
 }
 
 .manager-danger p {
-  color: #000000;
+  color: #ffffff;
   font-size: 14px;
   line-height: 1.5;
   margin-bottom: 15px;
@@ -57,8 +60,8 @@
 
 .manager-danger button {
   padding: 12px 22px;
-  background: #d30e0e;
-  color: #fff;
+  background: #ffffff;
+  color: #b00000;
   border: none;
   border-radius: 8px;
   font-size: 14px;
@@ -80,16 +83,58 @@
 }
 
 .manager-stat-card {
+  position: relative;
+  width: 100%;
   background: #fff;
   padding: 20px;
   border: 1px solid #dfdfdf;
   border-radius: 10px;
+  font-family: inherit;
+  text-align: left;
+}
+
+button.manager-stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+button.manager-stat-card:hover,
+button.manager-stat-card:focus-visible {
+  border-color: #ffa500;
+  background: #fffaf0;
+  outline: none;
+}
+
+.stat-arrow {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  color: #999999;
+}
+
+button.manager-stat-card:hover .stat-arrow {
+  color: #000000;
+}
+
+.stat-fix-time {
+  grid-column: 1 / -1;
+}
+
+.stat-fix-time small {
+  display: block;
+  margin-top: 6px;
+  color: #555555;
+  font-size: 12px;
 }
 
 .manager-stat-card h3 {
   color: #555555;
   font-size: 13px;
   margin-bottom: 12px;
+  padding-right: 20px;
 }
 
 .manager-stat-card p {
@@ -122,13 +167,137 @@
   background: #ffeac4;
 }
 
+/* Reports per day chart */
+.manager-trend {
+  margin-top: 30px;
+  background: #ffffff;
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.trend-heading h2 {
+  color: #555555;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.trend-headline {
+  color: #000000;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.trend-subline {
+  color: #555555;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.trend-plot {
+  position: relative;
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid #dfdfdf;
+}
+
+.trend-max-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid #eeeeee;
+}
+
+.trend-max-line span {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  padding-right: 4px;
+  background: #ffffff;
+  color: #777777;
+  font-size: 11px;
+}
+
+.trend-slot {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: default;
+  outline: none;
+}
+
+.trend-bar {
+  width: 100%;
+  max-width: 24px;
+  background: #d98a00;
+  border-radius: 4px 4px 0 0;
+}
+
+.trend-bar-today {
+  background: #8a4b00;
+}
+
+.trend-slot:hover .trend-bar,
+.trend-slot:focus-visible .trend-bar {
+  filter: brightness(0.85);
+}
+
+.trend-slot:focus-visible {
+  box-shadow: inset 0 0 0 2px #ffa500;
+  border-radius: 4px;
+}
+
+.trend-today-value {
+  position: absolute;
+  transform: translateY(-4px);
+  color: #000000;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.trend-tooltip {
+  position: absolute;
+  top: -10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.trend-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: #777777;
+  font-size: 11px;
+}
+
 @media (min-width: 700px) {
   .manager-dashboard {
     padding: 40px;
   }
 
   .manager-stats {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .stat-fix-time {
+    grid-column: auto;
   }
 
   .manager-actions button {
