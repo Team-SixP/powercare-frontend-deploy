@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from 'react';
-import { Html5Qrcode } from 'html5-qrcode';
 import { useNavigate } from 'react-router-dom';
 import './ScanQR.css';
 
@@ -9,7 +8,6 @@ function ScanQR() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    const scanner = new Html5Qrcode('qr-reader');
     let finished = false;
 
     const handleScan = (decodedText) => {
@@ -27,13 +25,21 @@ function ScanQR() {
       navigate(`/report/${qrToken}`);
     };
 
-    // "environment" means the back camera
-    const starting = scanner.start(
-      { facingMode: 'environment' },
-      { fps: 10, qrbox: { width: 230, height: 230 } },
-      handleScan,
-      () => {}
-    );
+    // The scanner library is large, so it is only loaded on this page.
+    // "environment" means the back camera.
+    const starting = import('html5-qrcode').then(({ Html5Qrcode }) => {
+      if (finished) return null; // left the page before it loaded
+
+      const scanner = new Html5Qrcode('qr-reader');
+      return scanner
+        .start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 230, height: 230 } },
+          handleScan,
+          () => {}
+        )
+        .then(() => scanner);
+    });
 
     starting.catch(() => {
       if (!finished) {
@@ -46,7 +52,7 @@ function ScanQR() {
     // Turn the camera off when leaving the page
     return () => {
       finished = true;
-      starting.then(() => scanner.stop()).catch(() => {});
+      starting.then((scanner) => scanner?.stop()).catch(() => {});
     };
   }, [navigate]);
 

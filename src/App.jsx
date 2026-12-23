@@ -24,8 +24,7 @@ import TechnicianJobs from './pages/technician/TechnicianJobs';
 import TechnicianDashboard from './pages/technician/TechnicianDashboard';
 import TechnicianJobDetails from './pages/technician/TechnicianJobDetails';
 
-
-// Temporary component for screens we haven't built yet
+// Simple page shown for unknown routes
 function PagePlaceholder({ title, description }) {
   return (
     <div>
@@ -51,14 +50,8 @@ function App() {
       <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Resident pages */}
-      
       <Route path="/report/:qrToken" element={<ReportFault />} />
       <Route path="/track-report" element={<TrackReport />} />
-
-      <Route
-        path="/track-report"
-        element={<PagePlaceholder title="Track Your Report" />}
-      />
 
       {/* Staff dashboards */}
       <Route path="/admin/dashboard" element={<AdminDashboard />} />
