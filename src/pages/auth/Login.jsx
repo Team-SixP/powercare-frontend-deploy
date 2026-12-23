@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import logo from '../../assets/powercare-logo.svg';
+import PasswordInput from '../../components/common/PasswordInput';
 import './Login.css';
 
 function Login() {
@@ -104,9 +105,9 @@ function Login() {
           />
 
           <label htmlFor="password">Password</label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"

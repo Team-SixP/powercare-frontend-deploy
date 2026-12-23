@@ -88,3 +88,8 @@
     font-size: 23px;
   }
 }
+
+/* Password box with eye button: keep the same gap below it as other inputs */
+.activate-container .password-field {
+  margin-bottom: 20px;
+}

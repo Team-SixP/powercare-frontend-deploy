@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import './Activate.css';
+import PasswordInput from '../../components/common/PasswordInput';
 
 const API = 'https://powercare-api.onrender.com/api/v1';
 
@@ -128,9 +129,9 @@ function Activate() {
           />
 
           <label htmlFor="password">Create password</label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Create a password"
@@ -138,9 +139,9 @@ function Activate() {
           />
 
           <label htmlFor="confirmPassword">Confirm password</label>
-          <input
+          <PasswordInput
             id="confirmPassword"
-            type="password"
+            autoComplete="new-password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Confirm your password"
