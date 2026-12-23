@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import './ResetPassword.css';
+import PasswordInput from '../../components/common/PasswordInput';
 
 const API = 'https://powercare-api.onrender.com/api/v1';
 
@@ -106,9 +107,9 @@ function ResetPassword() {
           />
 
           <label htmlFor="password">New Password</label>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
+            autoComplete="new-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter new password"
@@ -116,9 +117,9 @@ function ResetPassword() {
           />
 
           <label htmlFor="confirmPassword">Confirm New Password</label>
-          <input
+          <PasswordInput
             id="confirmPassword"
-            type="password"
+            autoComplete="new-password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Confirm new password"

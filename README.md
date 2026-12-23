@@ -1,16 +1,21 @@
-# React + Vite
+# PowerCare frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite web app for PowerCare: residents report and track power faults by scanning a QR code, and staff (technicians, managers, admins) handle the jobs. Deployed on Vercel (`vercel.json` rewrites all routes to `index.html`).
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install       # install dependencies
+npm run dev       # start the dev server
+npm run lint      # run ESLint
+npm run build     # production build into dist/
+npm run preview   # serve the production build locally
+```
 
-## React Compiler
+## Layout
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/components/common` – splash, home and QR scanner screens
+- `src/pages/resident` – report a fault, track a report
+- `src/pages/auth` – staff login, activation, password reset
+- `src/pages/technician`, `src/pages/manager`, `src/pages/admin` – staff dashboards
+- `src/authFetch.js` – API calls with the staff token

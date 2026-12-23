@@ -1,10 +1,12 @@
 
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { showLabel } from '../../labels';
 import './TrackReport.css';
 
 function TrackReport() {
+  const navigate = useNavigate();
+
   // Filled in when the resident comes from the report page
   const { state } = useLocation();
 
@@ -56,6 +58,14 @@ function TrackReport() {
   return (
     <div className="track-page">
       <div className="track-container">
+        <button
+          type="button"
+          className="back-button"
+          onClick={() => navigate('/home')}
+        >
+          ← Back
+        </button>
+
         <h1>Track Your Report</h1>
         <p>
           Enter your report reference number and tracking code

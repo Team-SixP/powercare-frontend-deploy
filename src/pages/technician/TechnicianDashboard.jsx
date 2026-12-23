@@ -21,11 +21,11 @@ function TechnicianDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const fetchJobs = async () => {
-    setLoading(true);
-    setError('');
+  // Bumped by the refresh button to load the jobs again
+  const [reloadKey, setReloadKey] = useState(0);
 
-    try {
+  useEffect(() => {
+    const loadJobs = async () => {
       const token = localStorage.getItem('powercareToken');
 
       if (!token) {
@@ -33,43 +33,49 @@ function TechnicianDashboard() {
         return;
       }
 
-      const response = await authFetch(
-        '/assignments/mine?page=1&pageSize=100'
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result.error?.message || 'Unable to load dashboard.'
+      try {
+        const response = await authFetch(
+          '/assignments/mine?page=1&pageSize=100'
         );
-      }
 
-      setJobs(result.data || []);
+        const result = await response.json();
 
-      // Confirmed jobs are not in the list above
-      const confirmedResponse = await authFetch(
-        '/assignments/mine?state=CONFIRMED&page=1&pageSize=1'
-      );
-      const confirmedResult = await confirmedResponse.json();
+        if (!response.ok) {
+          throw new Error(
+            result.error?.message || 'Unable to load dashboard.'
+          );
+        }
 
-      if (!confirmedResponse.ok) {
-        throw new Error(
-          confirmedResult.error?.message || 'Unable to load confirmed jobs.'
+        setJobs(result.data || []);
+
+        // Confirmed jobs are not in the list above
+        const confirmedResponse = await authFetch(
+          '/assignments/mine?state=CONFIRMED&page=1&pageSize=1'
         );
-      }
+        const confirmedResult = await confirmedResponse.json();
 
-      setCompletedJobs(confirmedResult.meta.total);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
+        if (!confirmedResponse.ok) {
+          throw new Error(
+            confirmedResult.error?.message || 'Unable to load confirmed jobs.'
+          );
+        }
+
+        setCompletedJobs(confirmedResult.meta.total);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadJobs();
+  }, [navigate, reloadKey]);
+
+  const fetchJobs = () => {
+    setLoading(true);
+    setError('');
+    setReloadKey((key) => key + 1);
   };
-
-  useEffect(() => {
-    fetchJobs();
-  }, []);
 
   const assignedJobs = jobs.filter(
     (job) => job.state === 'ASSIGNED'
