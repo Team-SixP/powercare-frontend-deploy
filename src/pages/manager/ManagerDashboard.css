@@ -25,7 +25,7 @@
   font-size: 14px;
 }
 
-.manager-header button {
+.manager-header > button {
   padding: 10px 18px;
   background: #fff;
   color: #d30e0e;
@@ -165,6 +165,248 @@ button.manager-stat-card:hover .stat-arrow {
 .manager-actions button:hover {
   border-color: #ffa500;
   background: #ffeac4;
+}
+
+/* Estate name in the header: opens the estate map */
+.estate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #555555;
+  color: #000000;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.estate-link:hover,
+.estate-link:focus-visible {
+  border-bottom-color: #ffa500;
+  outline: none;
+}
+
+/* Estate screen */
+.estate-back {
+  margin-bottom: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #000000;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.estate-screen-header {
+  margin-bottom: 30px;
+}
+
+.estate-screen-header h1 {
+  color: #000000;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.estate-screen-header p {
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Model first on phones; panel on the left from laptop size up */
+.estate-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.estate-scene {
+  min-width: 0;
+}
+
+.estate-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.estate-legend-3d {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  color: #333333;
+  font-size: 12px;
+}
+
+.estate-legend-3d li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-danger {
+  background: #e3261a;
+}
+
+.legend-fault {
+  background: #fbb315;
+}
+
+.legend-clear {
+  background: #44505f;
+}
+
+.estate-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dfdfdf;
+  border-radius: 12px;
+}
+
+.estate-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.estate-detail h2 {
+  color: #000000;
+  font-size: 19px;
+}
+
+.estate-detail p {
+  color: #333333;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.estate-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.estate-detail-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: #f6f3ea;
+  border-radius: 8px;
+}
+
+.estate-detail-stats span {
+  color: #555555;
+  font-size: 12px;
+}
+
+.estate-detail-stats strong {
+  color: #000000;
+  font-size: 22px;
+}
+
+.estate-detail .estate-repeat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.estate-detail-button {
+  width: 100%;
+  padding: 14px;
+  background: #ffa500;
+  border: none;
+  border-radius: 9px;
+  color: #000000;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.estate-building-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.estate-building-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.estate-building-row:hover,
+.estate-building-row[aria-pressed='true'] {
+  border-color: #ffa500;
+}
+
+.estate-building-row strong {
+  display: block;
+  color: #000000;
+  font-size: 15px;
+}
+
+.estate-building-row small {
+  color: #555555;
+  font-size: 12px;
+}
+
+.estate-building-row .e3d-tag-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .estate-screen-header h1 {
+    font-size: 30px;
+  }
+
+  .estate-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+  }
+
+  .estate-panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .estate-scene {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 /* Reports per day chart */
