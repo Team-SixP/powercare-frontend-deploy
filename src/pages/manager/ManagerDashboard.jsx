@@ -95,7 +95,23 @@ function ManagerDashboard() {
             {greeting()}
             {firstName ? `, ${firstName}` : ''}
           </h1>
-          <p>{estate?.name ? `${estate.name} · Manager dashboard` : 'Manager dashboard'}</p>
+          <p>
+            {estate?.name && (
+              <>
+                <button
+                  type="button"
+                  className="estate-link"
+                  onClick={() => navigate('/manager/estate')}
+                  aria-label={`${estate.name}: open the estate map`}
+                >
+                  {estate.name}
+                  <ChevronRight size={15} aria-hidden="true" />
+                </button>
+                {' · '}
+              </>
+            )}
+            Manager dashboard
+          </p>
         </div>
 
         <button onClick={handleLogout}>

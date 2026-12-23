@@ -25,7 +25,7 @@
   font-size: 14px;
 }
 
-.manager-header button {
+.manager-header > button {
   padding: 10px 18px;
   background: #fff;
   color: #d30e0e;
@@ -165,6 +165,62 @@ button.manager-stat-card:hover .stat-arrow {
 .manager-actions button:hover {
   border-color: #ffa500;
   background: #ffeac4;
+}
+
+/* Estate name in the header: opens the estate map */
+.estate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid #555555;
+  color: #000000;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.estate-link:hover,
+.estate-link:focus-visible {
+  border-bottom-color: #ffa500;
+  outline: none;
+}
+
+/* Estate screen */
+.estate-back {
+  margin-bottom: 20px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #000000;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.estate-screen-header {
+  margin-bottom: 30px;
+}
+
+.estate-screen-header h1 {
+  color: #000000;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.estate-screen-header p {
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .estate-screen-header h1 {
+    font-size: 30px;
+  }
 }
 
 /* Reports per day chart */

@@ -16,6 +16,7 @@ import Reports from './pages/manager/Reports';
 import ReportDetails from './pages/manager/ReportDetails';
 import Alerts from './pages/manager/Alerts';
 import QRCodes from './pages/manager/QRCodes';
+import EstateScreen from './pages/manager/EstateScreen';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import StaffAccounts from './pages/admin/StaffAccounts';
 import AddStaff from './pages/admin/AddStaff';
@@ -66,6 +67,7 @@ function App() {
       <Route path="/manager/reports/:reportId" element={<ReportDetails />} />
       <Route path="/manager/alerts" element={<Alerts />} />
       <Route path="/manager/qr-codes" element={<QRCodes />} />
+      <Route path="/manager/estate" element={<EstateScreen />} />
 
       <Route path="/technician/dashboard" element={<TechnicianDashboard />} />
       <Route path="/technician/jobs" element={<TechnicianJobs />} />
